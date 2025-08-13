@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto 1</title>
+</head>
+<body>
+    <h1>Pesquisar pessoas</h1>
+    <form>
+        <input type="text" name="nome" placeholder="Insira o nome da pessoa" required> <!--required diz que é necessário preencher o campo antes de enviar-->
+        <button>Buscar</button>
+    </form id= formulario1>
+    <div id="resultado"></div> <!--Onde os resultados serão exibidos-->
+
+    <script>
+        formulario1.onsubmit = async e =>{ //e representa evento
+            e.preventDefault(); //impede o comportamento padrão de um evento no navegador. nesse caso, impede que a página recarregue ao clicar "Enviar"
+            let res = await fetch('http://localhost:8000', { //envia uma requisição POST na porta 8000
+                method: 'POST',
+                headers: {'Content-type': 'application.json'},
+                body: JSON.stringify({nome: formulario1.nome.value}) //envia o nome digitado como JSON
+            })
+            resultado.innerHTML = (await res.json()).map(pessoa => //resultado é a div; converte a resposta para JSON e mapeia cada pessoa retornada com id, nome e idade. pega a pessoa do nosso js
+                `${pessoa.id} - ${pessoa.nome} - ${pessoa.idade}` //estamos injetando isso na div resultado
+            ).join('<br>')//bota um br(linha em branco) após a idade
+        }
+    </script>
+
+ <!--///////////////-->
+    
+    <h1>Pesquisar carros</h1>
+    <form>
+        <input type="text" name="carro" placeholder="Insira o modelo do carro" required>
+        <button>Buscar</button>
+    </form id = formulario2>
+    <div id="resultado2"></div>
+
+    <script>
+        formulario2.onsubmit = async e =>{
+            e.preventDefault();
+            let res = await fetch('http://localhost:8000', { 
+                method: 'POST',
+                headers: {'Content-type': 'application.json'},
+                body: JSON.stringify({modelo: formulario2.carro.value})
+            })
+            resultado2.innerHTML = (await res.json()).map(carro =>  
+                `${carro.id} - ${carro.marca} - ${carro.modelo} - ${carro.ano} - ${carro.cor} - ${carro.placa} - ${carro.preco}`
+            ).join('<br>')
+        }
+    </script>
+
+<!--///////////////-->
+
+    <h1>Pesquisar Filmes</h1>
+    <form>
+        <input type="text" name="titulo" placeholder="Insira o título do filme" required>
+        <button>Buscar</button>
+    </form id = formulario3>
+    <div id="resultado3"></div>
+
+    <script>
+        formulario2.onsubmit = async e =>{
+            e.preventDefault();
+            let res = await fetch('http://localhost:8000', { 
+                method: 'POST',
+                headers: {'Content-type': 'application.json'},
+                body: JSON.stringify({titulo: formulario3.titulo.value})
+            })
+            resultado3.innerHTML = (await res.json()).map(filme =>  
+                `${filme.id} - ${filme.titulo} - ${filme.ano} - ${filme.universo} - ${filme.diretor} - ${filme.genero} - ${filme.duracao_minutos}`
+            ).join('<br>')
+        }
+    </script>
+
+</body>
+</html>
